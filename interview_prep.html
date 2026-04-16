@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Savvy – Interview Preparation Guide</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    :root {
+      --primary: #6366f1;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --dark: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+      color: #1e293b;
+      font-size: 11pt;
+      line-height: 1.6;
+    }
+
+    /* ── COVER PAGE ── */
+    .cover {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 40px;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,102,241,0.2) 0%, transparent 70%);
+      top: -100px; left: 50%; transform: translateX(-50%);
+    }
+    .cover-badge {
+      background: rgba(99,102,241,0.2);
+      border: 1px solid rgba(99,102,241,0.5);
+      color: #a5b4fc;
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 11pt;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .cover h1 {
+      font-size: 48pt;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #e2e8f0, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cover .subtitle {
+      font-size: 16pt;
+      color: #94a3b8;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+    .cover-tags {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .cover-tag {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #cbd5e1;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 10.5pt;
+      font-weight: 500;
+    }
+    .cover-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 20px;
+    }
+    .cover-stat { text-align: center; color: white; }
+    .cover-stat .num {
+      font-size: 28pt;
+      font-weight: 800;
+      color: #a5b4fc;
+      display: block;
+    }
+    .cover-stat .lab { font-size: 9pt; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── CONTENT PAGES ── */
+    .page { padding: 40px 50px; max-width: 780px; margin: 0 auto; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      margin-top: 36px;
+      page-break-after: avoid;
+    }
+    .section-number {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+      font-size: 13pt;
+      flex-shrink: 0;
+    }
+    .section-header h2 {
+      font-size: 17pt;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 2px solid #6366f1;
+      padding-bottom: 4px;
+      flex: 1;
+    }
+
+    /* QA Block */
+    .qa-block {
+      margin-bottom: 20px;
+      border-left: 3px solid #6366f1;
+      padding-left: 16px;
+      page-break-inside: avoid;
+    }
+    .question {
+      font-weight: 700;
+      color: #1e293b;
+      font-size: 11pt;
+      margin-bottom: 6px;
+    }
+    .question::before { content: "Q: "; color: #6366f1; }
+    .answer {
+      color: #334155;
+      font-size: 10.5pt;
+      line-height: 1.7;
+    }
+    .answer strong { color: #0f172a; }
+
+    /* Code block */
+    .code {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9pt;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 8px 0 12px 0;
+      overflow: hidden;
+      line-height: 1.6;
+      border: 1px solid #1e293b;
+    }
+    .code .kw { color: #c084fc; }
+    .code .str { color: #86efac; }
+    .code .cm { color: #64748b; }
+    .code .cls { color: #67e8f9; }
+    .code .ann { color: #fbbf24; }
+
+    /* Tip / Note / Warning boxes */
+    .tip-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #10b981;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 10pt;
+      color: #166534;
+      page-break-inside: avoid;
+    }
+    .warn-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 10pt;
+      color: #92400e;
+      page-break-inside: avoid;
+    }
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #3b82f6;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 10pt;
+      color: #1e40af;
+      page-break-inside: avoid;
+    }
+    .tip-box strong, .warn-box strong, .info-box strong { font-weight: 700; }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 10pt;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #1e293b;
+      color: white;
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 600;
+    }
+    td {
+      border: 1px solid #e2e8f0;
+      padding: 9px 12px;
+      color: #334155;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* Tag chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .chip {
+      background: #ede9fe;
+      color: #5b21b6;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: 9pt;
+      font-weight: 600;
+    }
+    .chip.green { background: #dcfce7; color: #166534; }
+    .chip.blue { background: #dbeafe; color: #1d4ed8; }
+    .chip.orange { background: #fed7aa; color: #9a3412; }
+
+    /* Checklist */
+    .checklist { list-style: none; margin: 10px 0; }
+    .checklist li {
+      padding: 5px 0;
+      font-size: 10pt;
+      color: #334155;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .checklist li::before { content: "☐"; color: #6366f1; font-size: 12pt; line-height: 1.2; }
+
+    /* Divider */
+    hr { border: none; border-top: 1px solid #e2e8f0; margin: 24px 0; }
+    .page-break { page-break-before: always; }
+
+    @media print {
+      .cover { page-break-after: always; }
+      .page-break { page-break-before: always; }
+      body { font-size: 10.5pt; }
+      .qa-block { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     COVER PAGE
+════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-badge">📋 Interview Preparation Guide</div>
+  <h1>Sales Savvy</h1>
+  <p class="subtitle">Full-Stack E-Commerce Application</p>
+  <div class="cover-tags">
+    <span class="cover-tag">☕ Spring Boot 3.2</span>
+    <span class="cover-tag">⚛️ React 18 + Vite</span>
+    <span class="cover-tag">🗄️ MySQL 8</span>
+    <span class="cover-tag">🔐 JWT Auth</span>
+    <span class="cover-tag">🛡️ Spring Security</span>
+    <span class="cover-tag">🐳 Docker</span>
+  </div>
+  <div class="cover-stats">
+    <div class="cover-stat"><span class="num">7</span><span class="lab">Sections</span></div>
+    <div class="cover-stat"><span class="num">60+</span><span class="lab">Questions</span></div>
+    <div class="cover-stat"><span class="num">3</span><span class="lab">Tech Layers</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 1 — Project Overview
+════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="section-header">
+    <div class="section-number">0</div>
+    <h2>Project Overview &amp; Architecture</h2>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">Briefly describe the Sales Savvy project.</p>
+    <p class="answer">
+      <strong>Sales Savvy</strong> is a full-stack e-commerce web application with customer-facing shopping features and an admin dashboard. It supports user registration/login (JWT), product browsing, cart management, order placement, and admin controls for managing products, users, and orders.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What is the overall system architecture?</p>
+    <p class="answer">
+      Three-tier architecture:<br>
+      <strong>Presentation Layer</strong> — React 18 + Vite SPA, served on port 5173 (dev) via Axios HTTP calls.<br>
+      <strong>Application Layer</strong> — Spring Boot 3.2 REST API on port 8080, handles business logic, Spring Security with stateless JWT.<br>
+      <strong>Data Layer</strong> — MySQL 8 relational database, accessed via Spring Data JPA / Hibernate.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">Why did you choose Spring Boot over other frameworks?</p>
+    <p class="answer">
+      Spring Boot provides <strong>auto-configuration</strong>, embedded Tomcat, production-ready actuator endpoints, tight integration with Spring Security and JPA, convention-over-configuration, and a massive ecosystem. It significantly reduces boilerplate compared to raw Spring. For an e-commerce backend with auth, JPA, and REST requirements, it's the gold standard in the Java ecosystem.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">Why React for the frontend?</p>
+    <p class="answer">
+      React's <strong>component-based architecture</strong> ensures reusability (ProductCard, Navbar). Its <strong>virtual DOM</strong> makes cart/order updates highly performant. Vite provides near-instant HMR. The <strong>Context API</strong> handles auth state across the app without needing Redux for this scale.
+    </p>
+  </div>
+
+  <table>
+    <tr><th>Component</th><th>Tech</th><th>Port</th><th>Key Library</th></tr>
+    <tr><td>Frontend</td><td>React 18 + Vite</td><td>5173</td><td>Axios, React Router v6</td></tr>
+    <tr><td>Backend</td><td>Spring Boot 3.2</td><td>8080</td><td>Spring Security, JPA, Lombok</td></tr>
+    <tr><td>Auth</td><td>JWT</td><td>—</td><td>jjwt 0.11.5</td></tr>
+    <tr><td>Database</td><td>MySQL 8</td><td>3306</td><td>Hibernate ORM</td></tr>
+    <tr><td>Build</td><td>Maven (backend), npm (frontend)</td><td>—</td><td>—</td></tr>
+  </table>
+
+  <hr />
+
+  <!-- ── SECTION 1: Spring Boot ── -->
+  <div class="section-header">
+    <div class="section-number">1</div>
+    <h2>Spring Boot &amp; REST API</h2>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What is <code>@SpringBootApplication</code> and what does it do?</p>
+    <p class="answer">
+      It's a meta-annotation combining three annotations:
+      <strong>@Configuration</strong> (marks the class as a Spring config source),
+      <strong>@EnableAutoConfiguration</strong> (enables Spring Boot's auto-config magic based on classpath),
+      and <strong>@ComponentScan</strong> (scans the package and sub-packages for beans).
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">Explain the difference between @RestController and @Controller.</p>
+    <p class="answer">
+      <strong>@Controller</strong> is a stereotype annotation — it returns view names (for Thymeleaf/JSP templating). <strong>@RestController</strong> = @Controller + @ResponseBody, meaning every method return value is automatically serialized to JSON and written directly to the HTTP response body. In Sales Savvy, all controllers use @RestController since it's a REST API.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">How does Spring handle dependency injection in this project?</p>
+    <p class="answer">
+      Spring uses <strong>constructor injection</strong> (recommended) via <code>@Autowired</code> or Lombok's <code>@RequiredArgsConstructor</code>. For example, <code>AuthService</code> has <code>UserRepository</code>, <code>PasswordEncoder</code>, and <code>JwtUtil</code> injected. The IoC container manages bean lifecycle. Constructor injection is preferred because it makes dependencies explicit and supports immutability.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">How do you handle validation in the API?</p>
+    <p class="answer">
+      Using <strong>Spring Validation</strong> (<code>spring-boot-starter-validation</code>). DTOs are annotated with <code>@NotBlank</code>, <code>@NotNull</code>, <code>@Email</code>, <code>@Size</code> etc. Controllers use <code>@Valid</code> on @RequestBody parameters. A <code>GlobalExceptionHandler</code> (<code>@RestControllerAdvice</code>) catches <code>MethodArgumentNotValidException</code> and returns structured 400 error responses.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What HTTP status codes do your endpoints return?</p>
+    <p class="answer">
+      <strong>200 OK</strong> — successful GET/PUT<br>
+      <strong>201 Created</strong> — POST (new resource created, e.g., register, place order)<br>
+      <strong>204 No Content</strong> — DELETE success<br>
+      <strong>400 Bad Request</strong> — validation error or bad input<br>
+      <strong>401 Unauthorized</strong> — missing or invalid JWT<br>
+      <strong>403 Forbidden</strong> — authenticated but insufficient role (USER trying admin endpoint)<br>
+      <strong>404 Not Found</strong> — resource doesn't exist<br>
+      <strong>500 Internal Server Error</strong> — unexpected server error
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">How does the GlobalExceptionHandler work?</p>
+    <p class="answer">
+      <code>@RestControllerAdvice</code> + <code>@ExceptionHandler</code> on specific exception types. Instead of each controller handling errors, all exceptions bubble up to the handler which returns consistent JSON error responses. For example:
+    </p>
+    <div class="code">
+<span class="ann">@RestControllerAdvice</span>
+<span class="kw">public class</span> <span class="cls">GlobalExceptionHandler</span> {
+    <span class="ann">@ExceptionHandler</span>(ResourceNotFoundException.<span class="kw">class</span>)
+    <span class="kw">public</span> ResponseEntity&lt;?&gt; handleNotFound(ResourceNotFoundException ex) {
+        <span class="kw">return</span> ResponseEntity.status(<span class="str">404</span>)
+            .body(Map.of(<span class="str">"error"</span>, ex.getMessage()));
+    }
+}
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What is CORS and how do you configure it?</p>
+    <p class="answer">
+      <strong>Cross-Origin Resource Sharing</strong> — browsers block requests from a different origin (e.g., React on port 5173 calling Spring on port 8080) by default. In Spring Security config, we add a <code>CorsConfigurationSource</code> bean allowing:
+      <br>• Origins: <code>http://localhost:5173</code>
+      <br>• Methods: GET, POST, PUT, DELETE, OPTIONS
+      <br>• Headers: Authorization, Content-Type
+      <br>• <code>allowCredentials: true</code>
+    </p>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Interview Tip:</strong> When asked about REST best practices, mention: stateless, resource-based URLs (nouns not verbs), proper HTTP methods, consistent error responses, versioning (<code>/api/v1/</code>), and pagination for list endpoints.
+  </div>
+
+</div><!-- /page -->
+
+<!-- ════════════════════════════════════════
+     PAGE 2 — Security & JWT
+════════════════════════════════════════ -->
+<div class="page page-break">
+
+  <div class="section-header">
+    <div class="section-number">2</div>
+    <h2>Spring Security &amp; JWT Authentication</h2>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">Explain the JWT authentication flow in Sales Savvy end-to-end.</p>
+    <p class="answer">
+      <strong>1. Register/Login:</strong> User sends POST /api/auth/login with username + password.<br>
+      <strong>2. Validation:</strong> AuthService loads the user, verifies password with BCrypt.<br>
+      <strong>3. Token Generation:</strong> JwtUtil creates a signed JWT with username + role as claims, signed with HMAC-SHA256.<br>
+      <strong>4. Response:</strong> Token returned to client in JSON.<br>
+      <strong>5. Subsequent Requests:</strong> Client includes <code>Authorization: Bearer &lt;token&gt;</code> header.<br>
+      <strong>6. JwtFilter:</strong> OncePerRequestFilter intercepts every request, extracts the token, validates signature + expiry, sets SecurityContext.<br>
+      <strong>7. Authorization:</strong> Security config checks user role for protected endpoints.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What is the structure of a JWT token?</p>
+    <p class="answer">
+      Three Base64-encoded parts separated by dots: <code>header.payload.signature</code><br>
+      <strong>Header:</strong> <code>{"alg":"HS256","typ":"JWT"}</code><br>
+      <strong>Payload (Claims):</strong> <code>{"sub":"username","role":"USER","iat":...,"exp":...}</code><br>
+      <strong>Signature:</strong> HMAC-SHA256(base64(header) + "." + base64(payload), secretKey)<br>
+      The signature ensures the token hasn't been tampered with. It is NOT encrypted — payload is readable (don't store passwords in it).
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">How does Spring Security's filter chain work?</p>
+    <p class="answer">
+      Spring Security uses a chain of <code>Filter</code> objects. Our <code>JwtFilter extends OncePerRequestFilter</code> is injected before the <code>UsernamePasswordAuthenticationFilter</code>. If the JWT is valid, it creates a <code>UsernamePasswordAuthenticationToken</code> and sets it in <code>SecurityContextHolder</code>. Subsequent filters and controllers then see the authenticated user.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">How do you differentiate USER vs ADMIN access?</p>
+    <p class="answer">
+      In <code>SecurityConfig</code>, <code>requestMatchers</code> path rules:<br>
+      <code>/api/admin/**</code> → <strong>hasRole("ADMIN")</strong><br>
+      <code>/api/cart/**</code>, <code>/api/orders/**</code> → <strong>authenticated()</strong><br>
+      <code>/api/products</code> GET, <code>/api/auth/**</code> → <strong>permitAll()</strong><br>
+      The <code>Role</code> enum in User is stored as a String in DB. During JWT generation, the role is embedded as a claim and used when setting authorities in the filter.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What is BCrypt and why use it for passwords?</p>
+    <p class="answer">
+      BCrypt is an adaptive password hashing algorithm. It incorporates a <strong>salt</strong> (random data) automatically to prevent rainbow table attacks, and has a configurable <strong>cost factor</strong> that makes it intentionally slow (computationally expensive), so brute-force attacks are impractical. Spring provides <code>BCryptPasswordEncoder</code> out of the box. We NEVER store plain-text passwords.
+    </p>
+    <div class="code">
+<span class="cm">// Encoding (at registration)</span>
+user.setPassword(passwordEncoder.encode(request.getPassword()));
+
+<span class="cm">// Verification (at login)</span>
+passwordEncoder.matches(rawPassword, storedHashedPassword);
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What is CSRF and why is it disabled in your API?</p>
+    <p class="answer">
+      <strong>Cross-Site Request Forgery</strong> — an attack where a malicious site tricks a browser into making requests to your API using the victim's cookies. CSRF protection is needed for cookie-based session auth. Since Sales Savvy uses <strong>stateless JWT in Authorization headers</strong> (not cookies), CSRF attacks are not possible — the attacker can't access the JWT from another origin. So we safely disable it with <code>csrf.disable()</code>.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What happens if the JWT expires?</p>
+    <p class="answer">
+      <code>JwtFilter</code> catches <code>ExpiredJwtException</code>, clears the SecurityContext, and returns a <strong>401 Unauthorized</strong> response. The frontend's Axios interceptor detects 401, clears the stored token from localStorage, and redirects the user to the login page.
+    </p>
+  </div>
+
+  <div class="warn-box">
+    <strong>⚠️ Common Interview Trap:</strong> "Why not use sessions?" — Answer: JWT is stateless. The server doesn't store session data, making it horizontally scalable — any server instance can validate a JWT without sharing session state.
+  </div>
+
+  <hr />
+
+  <!-- ── SECTION 3: JPA & MySQL ── -->
+  <div class="section-header">
+    <div class="section-number">3</div>
+    <h2>Spring Data JPA &amp; MySQL</h2>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What is the difference between JPA, Hibernate, and Spring Data JPA?</p>
+    <p class="answer">
+      <strong>JPA</strong> (Jakarta Persistence API) is a <em>specification</em> — it defines interfaces and annotations like <code>@Entity</code>, <code>@Id</code>, <code>EntityManager</code>.<br>
+      <strong>Hibernate</strong> is the most popular <em>implementation</em> of JPA. It actually executes the SQL.<br>
+      <strong>Spring Data JPA</strong> is a <em>layer on top</em> of JPA that provides repositories (<code>JpaRepository</code>), derived query methods (<code>findByUsername</code>), and pagination/sorting out of the box.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">Explain the entity relationships in Sales Savvy.</p>
+    <p class="answer">
+      <strong>User</strong> ←─ <strong>Cart</strong> (OneToOne) — each user has one cart<br>
+      <strong>Cart</strong> ──→ <strong>CartItem[]</strong> (OneToMany) — cart has many items<br>
+      <strong>CartItem</strong> ──→ <strong>Product</strong> (ManyToOne) — each item references a product<br>
+      <strong>User</strong> ──→ <strong>Order[]</strong> (OneToMany) — user can have many orders<br>
+      <strong>Order</strong> ──→ <strong>OrderItem[]</strong> (OneToMany, cascade ALL) — order contains items<br>
+      <strong>OrderItem</strong> ──→ <strong>Product</strong> (ManyToOne) — snapshot of the product
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What is the N+1 query problem? Did it occur here?</p>
+    <p class="answer">
+      N+1 occurs when fetching a list of N entities triggers an additional query for each entity's related data. For example, fetching 10 orders + querying each order's items separately = 11 queries. Solutions include:
+      <strong>@OneToMany(fetch = FetchType.LAZY)</strong> (default — loads collection on access),
+      <strong>JOIN FETCH</strong> in JPQL queries,
+      or <strong>@EntityGraph</strong>. In Sales Savvy, we use lazy loading and fetch data explicitly when building DTOs.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What is <code>ddl-auto=update</code> and when should you NOT use it?</p>
+    <p class="answer">
+      <code>spring.jpa.hibernate.ddl-auto=update</code> tells Hibernate to auto-create or update schema on startup — convenient in development. <strong>Never use in production</strong> — it can drop columns, cause data loss, and is not safe for zero-downtime deployments. In production, use <strong>Flyway or Liquibase</strong> for version-controlled database migrations.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What is a JPA Repository derived query method?</p>
+    <p class="answer">
+      Spring Data JPA can generate SQL from method names. Examples:
+    </p>
+    <div class="code">
+<span class="kw">Optional</span>&lt;User&gt; findByUsername(String username);
+<span class="kw">boolean</span> existsByEmail(String email);
+<span class="kw">List</span>&lt;Order&gt; findByUserIdOrderByCreatedAtDesc(<span class="kw">Long</span> userId);
+<span class="kw">List</span>&lt;Product&gt; findByNameContainingIgnoreCase(String query);
+    </div>
+    <p class="answer">Spring parses the method name and generates the appropriate JPQL at runtime — no SQL needed.</p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What is the @Transactional annotation and when do you use it?</p>
+    <p class="answer">
+      Wraps a method in a database transaction — if any exception occurs, all changes are rolled back atomically. Used on service methods that make multiple DB writes, e.g., <code>placeOrder()</code>:
+      1) Creates Order record, 2) Creates OrderItems, 3) Decrements product stock, 4) Clears cart.
+      If step 3 fails, steps 1 and 2 are rolled back. Without @Transactional, you'd have a partial database state.
+    </p>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 MySQL-specific:</strong> We use <code>MySQLDialect</code> so Hibernate generates MySQL-optimized SQL. The URL includes <code>createDatabaseIfNotExist=true</code> so the <code>salessavvy</code> schema is auto-created.
+  </div>
+
+</div><!-- /page -->
+
+<!-- ════════════════════════════════════════
+     PAGE 3 — React Frontend
+════════════════════════════════════════ -->
+<div class="page page-break">
+
+  <div class="section-header">
+    <div class="section-number">4</div>
+    <h2>React Frontend</h2>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">How is state managed in the Sales Savvy React app?</p>
+    <p class="answer">
+      <strong>Global auth state</strong> is managed via <code>AuthContext</code> (React Context API) — stores token, user info, login/logout/register functions. It persists the JWT to <code>localStorage</code> for page refresh persistence.<br>
+      <strong>Local UI state</strong> (form inputs, loading flags, errors) is managed with <code>useState</code> inside each component.<br>
+      <strong>Server state</strong> (products, cart, orders) is fetched with <code>useEffect</code> + Axios and stored in component or context state. No Redux needed at this scale.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">Explain the Axios interceptor pattern used here.</p>
+    <p class="answer">
+      A centralized Axios instance in <code>axiosConfig.js</code> automatically attaches the JWT token to every request:
+    </p>
+    <div class="code">
+<span class="kw">const</span> api = axios.create({ baseURL: <span class="str">'http://localhost:8080'</span> });
+
+api.interceptors.request.use(config => {
+    <span class="kw">const</span> token = localStorage.getItem(<span class="str">'token'</span>);
+    <span class="kw">if</span> (token) config.headers.Authorization = <span class="str">`Bearer ${token}`</span>;
+    <span class="kw">return</span> config;
+});
+
+api.interceptors.response.use(null, error => {
+    <span class="kw">if</span> (error.response?.status === <span class="str">401</span>) {
+        localStorage.removeItem(<span class="str">'token'</span>);
+        window.location.href = <span class="str">'/login'</span>;
+    }
+    <span class="kw">return</span> Promise.reject(error);
+});
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">How does protected routing work in your React app?</p>
+    <p class="answer">
+      A <code>ProtectedRoute</code> wrapper component reads auth state from <code>AuthContext</code>. If the user is not authenticated, it redirects to <code>/login</code>. For admin routes, it also checks if <code>user.role === 'ADMIN'</code>:
+    </p>
+    <div class="code">
+<span class="kw">const</span> <span class="cls">ProtectedRoute</span> = ({ adminOnly }) => {
+    <span class="kw">const</span> { user } = useAuth();
+    <span class="kw">if</span> (!user) <span class="kw">return</span> &lt;Navigate to=<span class="str">"/login"</span> /&gt;;
+    <span class="kw">if</span> (adminOnly &amp;&amp; user.role !== <span class="str">'ADMIN'</span>) <span class="kw">return</span> &lt;Navigate to=<span class="str">"/"</span> /&gt;;
+    <span class="kw">return</span> &lt;<span class="cls">Outlet</span> /&gt;;
+};
+    </div>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What is the difference between useEffect and useLayoutEffect?</p>
+    <p class="answer">
+      <strong>useEffect</strong> runs asynchronously <em>after</em> the browser has painted the screen — safe for data fetching, subscriptions, timers. Used extensively in Sales Savvy for API calls.<br>
+      <strong>useLayoutEffect</strong> runs synchronously <em>before</em> paint — for DOM measurements that would cause flickering if deferred. Rarely needed.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">How do you prevent unnecessary re-renders in React?</p>
+    <p class="answer">
+      <strong>React.memo</strong> — memoizes functional components, re-renders only when props change (used on <code>ProductCard</code>).<br>
+      <strong>useMemo</strong> — memoizes computed values (e.g., cart total calculation).<br>
+      <strong>useCallback</strong> — memoizes callback functions passed as props to prevent child re-renders.<br>
+      <strong>Context splitting</strong> — separate auth context from cart context so product updates don't re-render the navbar unnecessarily.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What is Vite and why use it over Create React App?</p>
+    <p class="answer">
+      Vite uses <strong>native ES modules</strong> in development (no bundling needed) and <strong>esbuild</strong> for pre-bundling dependencies, making startup and HMR nearly instant. Create React App uses Webpack which gets very slow in large projects. Vite's production build uses Rollup for optimized output. It's the modern standard for new React projects in 2024+.
+    </p>
+  </div>
+
+  <hr />
+
+  <!-- ── SECTION 5: Database Design ── -->
+  <div class="section-header">
+    <div class="section-number">5</div>
+    <h2>Database Design &amp; Key Decisions</h2>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">Why does OrderItem store product name and price separately from Product?</p>
+    <p class="answer">
+      <strong>Data integrity / historical snapshot</strong>. If a product's price is updated after an order is placed, the order history must still show the price the customer paid. If OrderItem just referenced the Product entity, the displayed price would change retroactively. Storing <code>productName</code>, <code>price</code>, and <code>quantity</code> directly in <code>order_items</code> preserves the purchase record accurately.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">Explain the Cart design. Why have a separate Cart vs just using OrderItem?</p>
+    <p class="answer">
+      A Cart is a <strong>temporary, mutable</strong> collection before purchase. Orders are <strong>immutable records</strong> after purchase. Separating them means:
+      1) Carts can be abandoned without polluting the orders table.
+      2) Order history is clean and represents only confirmed transactions.
+      3) Cart items can be freely added/removed/updated without touching order logic.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What index strategy did you apply to the database?</p>
+    <p class="answer">
+      MySQL auto-creates indexes on <code>PRIMARY KEY</code> columns. Additionally:
+      <br>• <code>users.username</code> — UNIQUE index (for fast login lookups)
+      <br>• <code>users.email</code> — UNIQUE index (registration uniqueness check)
+      <br>• <code>orders.user_id</code> — Foreign key index (frequently queried)
+      <br>• <code>products.category</code> — Index for category filtering
+      <br>• <code>products.name</code> — For LIKE-based search queries
+    </p>
+  </div>
+
+  <table>
+    <tr><th>Table</th><th>Key Columns</th><th>Relationships</th></tr>
+    <tr><td>users</td><td>id, username, email, password, role</td><td>One Cart, Many Orders</td></tr>
+    <tr><td>products</td><td>id, name, price, stock, category, imageUrl</td><td>Referenced by CartItem, OrderItem</td></tr>
+    <tr><td>carts</td><td>id, user_id</td><td>Belongs to User, has CartItems</td></tr>
+    <tr><td>cart_items</td><td>id, cart_id, product_id, quantity</td><td>Belongs to Cart + Product</td></tr>
+    <tr><td>orders</td><td>id, user_id, totalAmount, status, shippingAddress, createdAt</td><td>Belongs to User, has OrderItems</td></tr>
+    <tr><td>order_items</td><td>id, order_id, product_id, productName, price, quantity</td><td>Belongs to Order + Product</td></tr>
+  </table>
+
+</div><!-- /page -->
+
+<!-- ════════════════════════════════════════
+     PAGE 4 — Soft Skills & Scenario Questions
+════════════════════════════════════════ -->
+<div class="page page-break">
+
+  <div class="section-header">
+    <div class="section-number">6</div>
+    <h2>Scenario-Based &amp; Design Questions</h2>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What challenges did you face and how did you overcome them?</p>
+    <p class="answer">
+      <strong>1. CORS errors</strong> — React on 5173 calling Spring on 8080 triggered CORS blocks. Solved by adding CorsConfigurationSource in SecurityConfig allowing the frontend origin.<br>
+      <strong>2. JWT filter ordering</strong> — Spring Security's default filter chain ran before our JWT filter. Fixed by placing JwtFilter before UsernamePasswordAuthenticationFilter via <code>http.addFilterBefore()</code>.<br>
+      <strong>3. Cart-to-Order transaction</strong> — Multiple DB operations needed atomicity. Applied <code>@Transactional</code> on <code>placeOrder()</code> to ensure rollback on failure.<br>
+      <strong>4. Lazy loading in Jackson serialization</strong> — Hibernate lazy collections caused JSON serialization errors. Solved with <code>@JsonIgnore</code> on bidirectional mappings and dedicated DTOs.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">How would you scale this application to handle 100,000 users?</p>
+    <p class="answer">
+      <strong>Horizontal scaling:</strong> Deploy multiple Spring Boot instances behind a load balancer (e.g., Nginx). JWT is stateless so any instance can handle any request.<br>
+      <strong>Database:</strong> Add read replicas for GET-heavy endpoints. Implement connection pooling (HikariCP, already default in Spring Boot).<br>
+      <strong>Caching:</strong> Add Redis cache for product listings (rarely mutated, frequently read).<br>
+      <strong>Async processing:</strong> Use message queues (RabbitMQ/Kafka) for order confirmation emails.<br>
+      <strong>CDN:</strong> Serve product images via CDN (AWS CloudFront) instead of the app server.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">How would you add a payment gateway to Sales Savvy?</p>
+    <p class="answer">
+      Integrate <strong>Stripe or Razorpay</strong>:
+      1) Frontend calls backend to create a Payment Intent → backend calls Stripe API, returns <code>client_secret</code>.
+      2) Frontend uses Stripe.js to collect card details and confirm payment client-side.
+      3) Stripe webhook notifies backend of payment success → order status changes from PENDING to CONFIRMED.
+      Never process raw card data on your server — use Stripe's tokenization for PCI compliance.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">How would you implement product search with better performance?</p>
+    <p class="answer">
+      Current implementation uses SQL <code>LIKE '%query%'</code> — doesn't use indexes, slow at scale. For production, integrate <strong>Elasticsearch</strong>:
+      1) Sync product data to Elasticsearch index on create/update/delete.
+      2) Search endpoint queries Elasticsearch with full-text search, filters, facets.
+      3) Returns product IDs, backend fetches full records from MySQL.
+      Alternatively, MySQL <strong>FULLTEXT index</strong> with <code>MATCH AGAINST</code> for medium-scale needs.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">How do you handle concurrent stock updates (race conditions)?</p>
+    <p class="answer">
+      If two users simultaneously purchase the last item in stock, both might read stock=1 and place orders, resulting in stock=-1.<br>
+      <strong>Optimistic Locking (used):</strong> Add <code>@Version</code> field to Product. Hibernate includes the version in the UPDATE WHERE clause. If another transaction updated first, it throws <code>OptimisticLockException</code> → retry or show "out of stock".<br>
+      <strong>Pessimistic Locking:</strong> <code>@Lock(LockModeType.PESSIMISTIC_WRITE)</code> on the repository query — acquires DB row lock, prevents concurrent reads during the transaction.
+    </p>
+  </div>
+
+  <div class="qa-block">
+    <p class="question">What security improvements would you make before production deployment?</p>
+    <p class="answer">
+      1. <strong>HTTPS only</strong> — enforce TLS, redirect HTTP to HTTPS.<br>
+      2. <strong>JWT Refresh Tokens</strong> — short-lived access tokens (15 min) + long-lived refresh tokens in HttpOnly cookies.<br>
+      3. <strong>Rate Limiting</strong> — protect auth endpoints from brute force (Spring's Bucket4j or API Gateway).<br>
+      4. <strong>Input sanitization</strong> — prevent XSS by sanitizing any user-supplied HTML content.<br>
+      5. <strong>Secrets management</strong> — move JWT secret and DB password to environment variables or AWS Secrets Manager.<br>
+      6. <strong>SQL injection</strong> — JPA/Hibernate prevents this by using parameterized queries automatically.
+    </p>
+  </div>
+
+  <hr />
+
+  <div class="section-header">
+    <div class="section-number">7</div>
+    <h2>Quick-Fire Questions &amp; Key Terms</h2>
+  </div>
+
+  <table>
+    <tr><th>Term</th><th>One-Line Answer</th></tr>
+    <tr><td>Lombok @Data</td><td>Auto-generates getters, setters, equals, hashCode, toString at compile time</td></tr>
+    <tr><td>@Builder</td><td>Generates a builder pattern — <code>User.builder().name("x").build()</code></td></tr>
+    <tr><td>@PrePersist</td><td>JPA lifecycle callback — runs before INSERT, used to set <code>createdAt</code></td></tr>
+    <tr><td>CascadeType.ALL</td><td>Parent operations (persist, merge, remove) cascade to related entities</td></tr>
+    <tr><td>orphanRemoval=true</td><td>Removes child records when removed from the parent collection</td></tr>
+    <tr><td>@Enumerated(STRING)</td><td>Stores enum as readable string in DB instead of ordinal integer</td></tr>
+    <tr><td>@Column(unique=true)</td><td>Adds UNIQUE constraint to MySQL column</td></tr>
+    <tr><td>OncePerRequestFilter</td><td>Base class ensuring a filter runs only once per HTTP request</td></tr>
+    <tr><td>SecurityContextHolder</td><td>Stores the authenticated principal for the current thread</td></tr>
+    <tr><td>HikariCP</td><td>Default connection pool in Spring Boot — manages reusable DB connections</td></tr>
+    <tr><td>React.StrictMode</td><td>Development mode that highlights potential problems by double-rendering</td></tr>
+    <tr><td>useContext</td><td>Consumes a React Context value without prop drilling</td></tr>
+    <tr><td>localStorage vs sessionStorage</td><td>localStorage persists across tabs/restarts; sessionStorage clears on tab close</td></tr>
+    <tr><td>REST vs GraphQL</td><td>REST: fixed endpoints, multiple roundtrips. GraphQL: single endpoint, client specifies exact data shape</td></tr>
+    <tr><td>Idempotent HTTP method</td><td>Making the same request multiple times has the same effect: GET, PUT, DELETE are idempotent. POST is not.</td></tr>
+  </table>
+
+  <div class="info-box">
+    <strong>📌 When asked "Why this project?":</strong> Say — "I built Sales Savvy to showcase production-ready full-stack skills: stateless JWT auth, transactional order processing, role-based access control, a normalized relational schema, and a modern React SPA with a premium UI — patterns directly applicable to real-world e-commerce platforms."
+  </div>
+
+  <hr />
+
+  <!-- Final Checklist -->
+  <div class="section-header">
+    <div class="section-number">✓</div>
+    <h2>Pre-Interview Checklist</h2>
+  </div>
+
+  <ul class="checklist">
+    <li>Can explain the full request lifecycle from React → Axios → Spring Security filter → Controller → Service → Repository → MySQL</li>
+    <li>Can draw the entity relationship diagram from memory (6 tables, all relationships)</li>
+    <li>Can explain JWT structure and the entire auth flow without notes</li>
+    <li>Understand the difference between @Transactional rollback and partial DB writes</li>
+    <li>Can explain why CSRF is disabled and why JWT prevents CSRF attacks</li>
+    <li>Know at least 3 ways to improve this system at scale (Redis, read replicas, Kafka)</li>
+    <li>Practiced explaining the placeOrder() flow: cart → order → stock decrement → cart clear (all in one transaction)</li>
+    <li>Know what HTTP status codes your API returns for each scenario</li>
+    <li>Can explain BCrypt vs plain-text passwords and why salting matters</li>
+    <li>Understand N+1 problem and how lazy loading + DTOs address it</li>
+    <li>Practiced the 2-minute project intro pitch (without sounding like you're reading from a doc)</li>
+  </ul>
+
+  <div class="tip-box" style="margin-top: 28px;">
+    <strong>💡 Final Tip:</strong> When explaining the project, always follow the structure: <em>What it does → Why you built it → Key technical challenges → What you'd improve</em>. This shows both technical depth and engineering maturity.
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>

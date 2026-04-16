@@ -1,0 +1,41 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand { cursor: pointer; }
+.nav-brand h2 { font-size: 1.5rem; letter-spacing: -0.5px; }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links a { font-weight: 500; }
+.nav-links .cart-link { position: relative; }
+.nav-links .admin-link { color: var(--accent); }
+
+.btn-logout {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+}
+.btn-logout:hover {
+    color: white;
+    border-color: var(--danger);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.btn-link { font-weight: 500; color: var(--text-main); background: none; border: none; cursor: pointer;}
+.btn-link:hover { color: var(--primary); }
