@@ -19,7 +19,7 @@ public class ProductService {
     public List<ProductResponse> getAllProducts() {
         return productRepository.findAll().stream()
                 .map(this::toResponse)
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     public ProductResponse getProduct(Long id) {
@@ -29,13 +29,13 @@ public class ProductService {
     public List<ProductResponse> searchProducts(String query) {
         return productRepository.findByNameContainingIgnoreCase(query).stream()
                 .map(this::toResponse)
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     public List<ProductResponse> getByCategory(String category) {
         return productRepository.findByCategory(category).stream()
                 .map(this::toResponse)
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     public ProductResponse createProduct(ProductRequest request) {

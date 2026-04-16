@@ -113,7 +113,7 @@ public class CartService {
 
     private CartResponse buildCartResponse(Cart cart) {
         List<CartResponse.CartItemResponse> itemResponses = cart.getItems().stream()
-                .map(item -> CartResponse.CartItemResponse.builder()
+                .<CartResponse.CartItemResponse>map(item -> CartResponse.CartItemResponse.builder()
                         .cartItemId(item.getId())
                         .productId(item.getProduct().getId())
                         .productName(item.getProduct().getName())
@@ -123,7 +123,7 @@ public class CartService {
                         .subtotal(item.getProduct().getPrice()
                                 .multiply(BigDecimal.valueOf(item.getQuantity())))
                         .build())
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
 
         BigDecimal total = itemResponses.stream()
                 .map(CartResponse.CartItemResponse::getSubtotal)

@@ -81,7 +81,7 @@ public class OrderService {
     public List<OrderResponse> getOrdersForUser(Long userId) {
         return orderRepository.findByUserIdOrderByCreatedAtDesc(userId).stream()
                 .map(this::toResponse)
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     public OrderResponse getOrderById(Long orderId, Long userId) {
@@ -97,7 +97,7 @@ public class OrderService {
     public List<OrderResponse> getAllOrders() {
         return orderRepository.findAllByOrderByCreatedAtDesc().stream()
                 .map(this::toResponse)
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     @Transactional
@@ -110,7 +110,7 @@ public class OrderService {
 
     private OrderResponse toResponse(Order order) {
         List<OrderResponse.OrderItemResponse> itemResponses = order.getItems().stream()
-                .map(item -> OrderResponse.OrderItemResponse.builder()
+                .<OrderResponse.OrderItemResponse>map(item -> OrderResponse.OrderItemResponse.builder()
                         .id(item.getId())
                         .productId(item.getProduct().getId())
                         .productName(item.getProductName())
@@ -118,7 +118,7 @@ public class OrderService {
                         .quantity(item.getQuantity())
                         .subtotal(item.getPrice().multiply(BigDecimal.valueOf(item.getQuantity())))
                         .build())
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
 
         return OrderResponse.builder()
                 .id(order.getId())
