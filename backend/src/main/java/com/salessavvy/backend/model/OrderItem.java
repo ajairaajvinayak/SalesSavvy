@@ -22,12 +22,15 @@ public class OrderItem {
     private Order order;
 
     @ManyToOne
-    @JoinColumn(name = "product_id", nullable = false)
+    @JoinColumn(name = "product_id")
     private Product product;
 
     @Column(nullable = false)
-    private Integer quantity;
+    private String productName;
 
     @Column(nullable = false)
-    private BigDecimal priceAtPurchase;
+    private BigDecimal price;
+
+    @Column(nullable = false)
+    private Integer quantity;
 }
